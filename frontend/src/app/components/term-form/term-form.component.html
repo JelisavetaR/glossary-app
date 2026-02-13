@@ -1,0 +1,30 @@
+<div class="auth-page">
+  <div class="card">
+    <h2>Add new term</h2>
+    <p class="subtitle">
+      This will be created as <strong>Draft</strong>. You can publish it once it passes validation (min 30 chars, no lorem/test/sample).
+    </p>
+     <div class="form-group">
+      <label class="label">Term</label>
+      <input
+        [(ngModel)]="term"
+        name="term"
+        placeholder="e.g. alkaline"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="label">Definition</label>
+      <textarea
+        [(ngModel)]="definition"
+        name="definition"
+        rows="6"
+        placeholder="Write the definition..."
+      ></textarea>
+    </div>
+
+    <button (click)="create()" class="btn btn-primary full">Create draft</button>
+
+    <p *ngIf="error" class="error">{{ error }}</p>
+  </div>
+</div>

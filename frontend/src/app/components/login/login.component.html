@@ -1,0 +1,19 @@
+<div class="auth-page">
+  <div class="card">
+    <h2>Sign in</h2>
+    <p class="subtitle">Use your credentials to manage glossary terms.</p>
+
+    <label class="label">Username</label>
+    <input [(ngModel)]="username" placeholder="e.g. admin" />
+
+    <label class="label">Password</label>
+    <input [(ngModel)]="password" type="password" placeholder="••••••••" />
+
+    <button (click)="login()" class="btn btn-primary full">Login</button>
+
+    <div *ngIf="error" class="error-box" role="alert">
+      {{ error }}
+    </div>
+  </div>
+</div>
+

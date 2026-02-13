@@ -1,0 +1,101 @@
+<div class="glossary-container">
+  <div class="header">
+    <div>
+      <h2>Glossary</h2>
+      <p class="subtitle">Browse terms and manage your glossary when signed in.</p>
+    </div>
+
+    <div class="toolbar">
+      <button
+        *ngIf="auth.isAuthenticated()"
+        routerLink="/add-term"
+        class="btn btn-primary"
+      >
+        + Add New Term
+      </button>
+
+      <button
+        *ngIf="!auth.isAuthenticated()"
+        routerLink="/login"
+        class="btn btn-ghost"
+      >
+        Login
+      </button>
+
+      <button
+        *ngIf="auth.isAuthenticated()"
+        (click)="logout()"
+        class="btn btn-ghost"
+      >
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <ng-container *ngIf="terms.length > 0; else emptyState">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Term</th>
+            <th>Definition</th>
+            <th>Status</th>
+            <th>Author</th>
+            <th *ngIf="auth.isAuthenticated()">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let t of terms">
+            <td class="term"><strong>{{ t.term }}</strong></td>
+            <td class="definition">{{ t.definition }}</td>
+
+            <td>
+              <span *ngIf="t.status === TermStatus.Draft" class="badge badge-draft">Draft</span>
+              <span *ngIf="t.status === TermStatus.Published" class="badge badge-published">Published</span>
+              <span *ngIf="t.status === TermStatus.Archived" class="badge badge-archived">Archived</span>
+            </td>
+
+            <td class="author">{{ t.author }}</td>
+
+            <td *ngIf="auth.isAuthenticated()">
+              <div class="actions">
+                <button
+                  *ngIf="t.status === TermStatus.Draft"
+                  (click)="publish(t.id)"
+                  class="btn btn-soft"
+                >
+                  Publish
+                </button>
+
+                <button
+                  *ngIf="t.status === TermStatus.Published"
+                  (click)="archive(t.id)"
+                  class="btn btn-soft"
+                >
+                  Archive
+                </button>
+
+                <button
+                  *ngIf="canDelete(t)"
+                  (click)="delete(t)"
+                  class="btn btn-danger"
+                >
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+
+  <ng-template #emptyState>
+    <div class="empty">
+      <p><strong>No terms found.</strong></p>
+      <p class="muted">Try adding a new term (if signed in), or check back later.</p>
+    </div>
+  </ng-template>
+</div>
+
