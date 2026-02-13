@@ -1,0 +1,44 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.vs/
+*.vscode/
+.vs/
+*.db
+*.log
+
+# Visual Studio
+*.sln
+*.suo
+.vs/
+.vscode/
+
+# EF Migrations snapshot binaries, etc.
+**/bin/
+**/obj/
+
+# Node/Angular
+node_modules/
+dist/
+.angular/
+npm-debug.log
+yarn-error.log
+
+# Files created by Visual Studio Code/IDE
+.history/
+.vscode/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Rider
+.idea/
+
+# dotnet publish output
+publish/
+
+# npm package lock differences
+package-lock.json
