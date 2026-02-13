@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GlossaryAPI.Tests/GlossaryAPI.Tests.csproj" Id="994de702-5f33-47d0-bbd7-a8cca2fc626c" />
+  <Project Path="GlossaryAPI/GlossaryAPI.csproj" />
+</Solution>
